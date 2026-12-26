@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Report #{{ report_id }} — NeuroScan AI{% endblock %}
+
+{% block content %}
+
+<div class="section">
+  <div class="container" style="max-width: 760px;">
+
+    <div id="loadingState" class="loading-row">
+      <span class="spinner spinner-dark"></span>
+      <span>Loading report&hellip;</span>
+    </div>
+
+    <div id="errorState" class="alert alert-error hidden" role="alert"></div>
+
+    <div id="reportContainer"></div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.REPORT_ID = {{ report_id | tojson }};
+</script>
+<script src="{{ url_for('static', filename='report-view.js') }}"></script>
+{% endblock %}

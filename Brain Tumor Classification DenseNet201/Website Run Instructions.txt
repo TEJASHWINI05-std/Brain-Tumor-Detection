@@ -1,0 +1,469 @@
+NEUROSCAN AI — WEBSITE OPERATION GUIDE
+========================================
+
+Purpose
+-------
+This document explains how to start, run, use, and maintain the NeuroScan AI
+brain-tumor classification website in Visual Studio Code.
+
+This guide covers the WEBSITE/APPLICATION side of the project only.
+It does NOT cover model training.
+
+1. PROJECT STRUCTURE
+--------------------
+
+The final project should contain the following important files and folders:
+
+Brain tumor Classification DenseNet201/
+|
+|-- app.py
+|-- database.py
+|-- brain_tumor.db
+|-- BrainTumor_DenseNet201_PHASE2_best.keras
+|
+|-- uploads/
+|   `-- mri_scans/
+|
+|-- templates/
+|
+`-- static/
+
+Important:
+- app.py is the Flask application.
+- database.py contains the SQLite database functions.
+- brain_tumor.db stores patient, scan, and report information.
+- BrainTumor_DenseNet201_PHASE2_best.keras is the trained model used by
+  the website.
+- uploads/mri_scans/ stores MRI images uploaded through the website.
+- templates/ contains the HTML pages.
+- static/ contains CSS, JavaScript, and website assets.
+
+2. SOFTWARE REQUIREMENTS
+------------------------
+
+Recommended environment:
+
+- Windows
+- Visual Studio Code
+- Python 3.11.x
+- TensorFlow 2.20.0
+- Keras 3.13.2
+- Flask
+- Pillow
+- NumPy
+- Werkzeug
+
+The website should be run using the project's .venv311 virtual environment.
+
+3. FIRST-TIME ENVIRONMENT SETUP
+--------------------------------
+
+Open the project folder in Visual Studio Code.
+
+Open the VS Code Terminal:
+
+Terminal -> New Terminal
+
+Check Python:
+
+    python --version
+
+Python 3.11.x should be used.
+
+Create the virtual environment:
+
+    python -m venv .venv311
+
+Activate it in PowerShell:
+
+    .\.venv311\Scripts\Activate.ps1
+
+After activation, the terminal should show something similar to:
+
+    (.venv311) PS G:\Brain tumor Detection 2\...
+
+Install the required packages:
+
+    python -m pip install tensorflow==2.20.0 keras==3.13.2 flask pillow numpy werkzeug
+
+Verify the important versions:
+
+    python -c "import tensorflow as tf; import keras; import flask; print('TensorFlow:', tf.__version__); print('Keras:', keras.__version__); print('Flask:', flask.__version__)"
+
+Expected important versions:
+
+    TensorFlow: 2.20.0
+    Keras: 3.13.2
+
+4. STARTING THE WEBSITE
+-----------------------
+
+Every time the website needs to be started:
+
+STEP 1:
+Open the project folder in VS Code.
+
+STEP 2:
+Open a new VS Code terminal.
+
+STEP 3:
+Activate the virtual environment:
+
+    .\.venv311\Scripts\Activate.ps1
+
+STEP 4:
+Run the Flask application:
+
+    python app.py
+
+If the application starts correctly, Flask will display a local address,
+normally:
+
+    http://127.0.0.1:5000/
+
+Open that address in a web browser.
+
+The website homepage should appear.
+
+5. STOPPING THE WEBSITE
+-----------------------
+
+To stop the Flask development server, return to the VS Code terminal and
+press:
+
+    Ctrl + C
+
+The website will no longer be available until app.py is started again.
+
+6. USING THE WEBSITE
+--------------------
+
+The website contains the following main sections:
+
+Home
+----
+The homepage provides an overview of the NeuroScan AI system and navigation
+to the main features.
+
+MRI Detector
+------------
+Use this page to upload an MRI image.
+
+General workflow:
+
+1. Open MRI Detector.
+2. Select an MRI image.
+3. Upload/submit the image.
+4. The Flask application sends the image through the trained DenseNet201
+   model.
+5. The model produces probabilities for four classes:
+   - Glioma
+   - Meningioma
+   - No Tumor
+   - Pituitary
+6. The highest-probability class is displayed as the AI Model Classification.
+7. The displayed confidence corresponds to the model output.
+8. The uploaded MRI image is stored in:
+       uploads/mri_scans/
+
+The system is an AI model classification tool and should not be presented as
+a definitive medical diagnosis.
+
+Reports
+-------
+After an MRI prediction, the application can collect patient information
+and generate a report.
+
+The report process uses information such as:
+
+- Patient name
+- Age
+- Gender
+- Phone
+- Email
+- Symptoms
+- Clinical notes
+- Doctor name
+
+The report is associated with the corresponding scan and patient in the
+SQLite database.
+
+Reports History
+---------------
+The Reports History section displays previously generated reports.
+
+A report can be opened to view its stored information and associated MRI
+scan.
+
+Model Analysis
+--------------
+This section displays information about the trained model and its evaluation.
+
+It is separate from the actual training process.
+
+Hospitals
+---------
+This page provides the hospital-related section of the website.
+
+About & Contact
+---------------
+This page provides the project's contact/about information.
+
+7. MRI IMAGE STORAGE
+--------------------
+
+Uploaded MRI images are stored in:
+
+    uploads/mri_scans/
+
+Each uploaded scan receives a unique image ID, such as:
+
+    MRI-XXXXXXXX...
+
+The actual image file remains inside the uploads/mri_scans/ folder.
+
+Do NOT delete MRI files that are still referenced by reports unless you
+understand the consequences. Reports use the stored scan information and
+image path.
+
+8. THE brain_tumor.db DATABASE
+------------------------------
+
+The file:
+
+    brain_tumor.db
+
+is a SQLite database.
+
+It is automatically used by the Flask application.
+
+The database contains these main tables:
+
+patients
+--------
+Stores patient information.
+
+Important fields include:
+- patient_id
+- patient_code
+- name
+- age
+- gender
+- phone
+- email
+- created_at
+
+scans
+-----
+Stores uploaded scan and model-prediction information.
+
+Important fields include:
+- scan_id
+- image_id
+- patient_id
+- original_filename
+- image_path
+- prediction
+- confidence
+- glioma_probability
+- meningioma_probability
+- healthy_probability
+- pituitary_probability
+- created_at
+
+reports
+-------
+Stores generated report information.
+
+Important fields include:
+- report_id
+- scan_id
+- patient_id
+- clinical_notes
+- symptoms
+- doctor_name
+- report_text
+- created_at
+
+9. HOW TO VIEW brain_tumor.db
+-----------------------------
+
+The database is a SQLite file, so it can be opened using a SQLite database
+viewer.
+
+Recommended options:
+
+OPTION A — DB Browser for SQLite
+--------------------------------
+
+1. Install/open DB Browser for SQLite.
+2. Choose "Open Database".
+3. Select:
+
+       brain_tumor.db
+
+4. Open the "Browse Data" tab.
+5. Select a table such as:
+   - patients
+   - scans
+   - reports
+
+This allows you to inspect the stored data.
+
+OPTION B — VS CODE
+------------------
+
+You can also use a SQLite extension in VS Code.
+
+1. Open the project folder in VS Code.
+2. Install a SQLite database extension if one is not already installed.
+3. Open/select brain_tumor.db.
+4. Browse the database tables.
+
+Do not manually modify database records unless you know exactly what you
+are changing.
+
+10. DATABASE LOCATION
+---------------------
+
+The database is stored directly in the project folder:
+
+    Brain tumor Classification DenseNet201/
+        brain_tumor.db
+
+The Flask application determines the database path relative to app.py, so
+the database should remain in the project folder.
+
+11. BACKING UP THE PROJECT
+--------------------------
+
+For a complete backup of the website, keep copies of:
+
+    app.py
+    database.py
+    brain_tumor.db
+    BrainTumor_DenseNet201_PHASE2_best.keras
+    uploads/
+    templates/
+    static/
+
+The database and uploaded MRI images are especially important because they
+contain application data created while using the website.
+
+12. COMMON TROUBLESHOOTING
+--------------------------
+
+PROBLEM: "python is not recognized"
+------------------------------------
+Make sure Python 3.11 is installed and available in PATH.
+
+PROBLEM: Virtual environment does not activate
+----------------------------------------------
+In PowerShell, try:
+
+    .\.venv311\Scripts\Activate.ps1
+
+If PowerShell execution policy blocks the command, use the appropriate
+PowerShell execution-policy setting for your machine or activate the
+environment through another terminal supported by VS Code.
+
+PROBLEM: ModuleNotFoundError
+----------------------------
+Make sure the virtual environment is active:
+
+    .\.venv311\Scripts\Activate.ps1
+
+Then install the required packages:
+
+    python -m pip install tensorflow==2.20.0 keras==3.13.2 flask pillow numpy werkzeug
+
+PROBLEM: Model does not load
+----------------------------
+Confirm that this file exists in the project folder:
+
+    BrainTumor_DenseNet201_PHASE2_best.keras
+
+Also confirm that the correct virtual environment is active and that the
+installed TensorFlow/Keras versions match the project environment.
+
+PROBLEM: Website starts but an image does not appear
+-----------------------------------------------------
+Check that the MRI file exists in:
+
+    uploads/mri_scans/
+
+Also make sure the Flask application is running from the correct project
+folder.
+
+PROBLEM: Reports page gives 404
+------------------------------
+Make sure the current app.py contains the report-history routes used by the
+website and that the correct app.py is being executed.
+
+PROBLEM: Database information is missing
+-----------------------------------------
+Check that:
+
+    brain_tumor.db
+
+is present in the same project folder as app.py.
+
+13. IMPORTANT PROJECT NOTES
+---------------------------
+
+- Do not move app.py away from the project folder without updating the
+  project paths.
+- Do not rename the trained model unless the corresponding reference in
+  app.py is also updated.
+- Do not delete brain_tumor.db if existing patient/report data needs to be
+  preserved.
+- Do not delete files from uploads/mri_scans/ if existing reports depend on
+  them.
+- The website uses the trained DenseNet201 model for inference; training is
+  not performed when the website is running.
+- The website is a Flask application and should normally be started with:
+
+      python app.py
+
+14. QUICK START — AFTER EVERYTHING IS INSTALLED
+-----------------------------------------------
+
+1. Open the project folder in VS Code.
+
+2. Open Terminal -> New Terminal.
+
+3. Activate the environment:
+
+       .\.venv311\Scripts\Activate.ps1
+
+4. Start the website:
+
+       python app.py
+
+5. Open in the browser:
+
+       http://127.0.0.1:5000/
+
+6. Use MRI Detector to upload an MRI image.
+
+7. View the prediction.
+
+8. Create/view reports when required.
+
+9. MRI images are stored in:
+
+       uploads/mri_scans/
+
+10. Database information is stored in:
+
+       brain_tumor.db
+
+11. To inspect the database, open brain_tumor.db using DB Browser for
+    SQLite or a SQLite extension in VS Code.
+
+12. To stop the website:
+
+       Ctrl + C
+
+
+END OF DOCUMENT

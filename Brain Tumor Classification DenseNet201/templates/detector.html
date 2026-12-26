@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}MRI Detector — NeuroScan AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>MRI Detector</h1>
+    <p>Upload an MRI image for AI-assisted classification using the DenseNet201 model.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container" style="max-width: 760px;">
+
+    <div id="alertBox" class="alert alert-error hidden" role="alert" style="margin-bottom: 20px;"></div>
+
+    <!-- STEP 1: Upload -->
+    <div id="uploadStep">
+      <label for="fileInput" class="upload-zone" id="dropZone" tabindex="0">
+        <div class="upload-zone__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+        </div>
+        <h3>Drag and drop an MRI image, or click to browse</h3>
+        <p class="upload-zone__formats">Supported formats: JPG, JPEG, PNG, BMP, WEBP</p>
+        <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png,.bmp,.webp">
+      </label>
+    </div>
+
+    <!-- STEP 2: Preview + Analyze -->
+    <div id="previewStep" class="hidden stack-gap">
+      <div class="preview-card">
+        <div class="preview-card__image-wrap">
+          <img id="previewImage" src="" alt="Uploaded MRI scan preview">
+        </div>
+        <div class="preview-card__meta">
+          <span class="filename" id="fileNameLabel"></span>
+          <span class="text-muted" id="fileSizeLabel"></span>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-primary" id="analyzeBtn">Analyze MRI</button>
+          <button type="button" class="btn btn-secondary" id="changeImageBtn">Change Image</button>
+        </div>
+      </div>
+
+      <div id="loadingRow" class="loading-row hidden">
+        <span class="spinner spinner-dark"></span>
+        <span>Running DenseNet201 inference&hellip;</span>
+      </div>
+    </div>
+
+    <!-- STEP 3: Result -->
+    <div id="resultStep" class="hidden stack-gap" style="margin-top: 28px;">
+      <div class="result-panel">
+        <div class="result-panel__head">
+          <div>
+            <div class="text-muted" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em;">AI Model Classification</div>
+            <div class="result-panel__prediction" id="predictionLabel"></div>
+          </div>
+          <div class="result-panel__confidence">
+            <div class="value" id="confidenceValue"></div>
+            <div class="label">Model Confidence</div>
+          </div>
+        </div>
+
+        <div class="prob-list" id="probList" aria-label="Class probabilities"></div>
+
+        <div class="result-panel__footer">
+          <span>MRI Image ID: <code id="imageIdValue"></code></span>
+          <span>Scan ID: <code id="scanIdValue"></code></span>
+        </div>
+
+        <div class="disclaimer" style="margin-bottom:18px;">
+          <strong>Note:</strong> This is an AI model classification result, not a medical diagnosis.
+        </div>
+
+        <div class="preview-actions" style="padding: 0;">
+          <button type="button" class="btn btn-accent" id="generateReportBtn">Generate Patient Report</button>
+          <button type="button" class="btn btn-secondary" id="analyzeAnotherBtn">Analyze Another MRI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Patient form -->
+    <div id="reportFormStep" class="hidden" style="margin-top: 28px;">
+      <div class="card">
+        <h3>Patient Information</h3>
+        <p class="text-muted" style="margin-bottom: 18px;">Only the patient name is required. All other fields are optional.</p>
+        <form id="reportForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="patientName">Patient Name</label>
+              <input class="form-input" type="text" id="patientName" name="name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientAge">Age <span class="optional">(optional)</span></label>
+              <input class="form-input" type="number" id="patientAge" name="age" min="0" max="150">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientGender">Gender <span class="optional">(optional)</span></label>
+              <select class="form-select" id="patientGender" name="gender">
+                <option value="">Select&hellip;</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientPhone">Phone <span class="optional">(optional)</span></label>
+              <input class="form-input" type="tel" id="patientPhone" name="phone" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientEmail">Email <span class="optional">(optional)</span></label>
+              <input class="form-input" type="email" id="patientEmail" name="email" autocomplete="email">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="patientSymptoms">Symptoms <span class="optional">(optional)</span></label>
+              <textarea class="form-textarea" id="patientSymptoms" name="symptoms"></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="clinicalNotes">Clinical Notes <span class="optional">(optional)</span></label>
+              <textarea class="form-textarea" id="clinicalNotes" name="clinical_notes"></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="doctorName">Doctor Name <span class="optional">(optional)</span></label>
+              <input class="form-input" type="text" id="doctorName" name="doctor_name">
+            </div>
+          </div>
+
+          <div class="preview-actions" style="padding: 20px 0 0;">
+            <button type="submit" class="btn btn-primary" id="submitReportBtn">Generate Report</button>
+            <button type="button" class="btn btn-secondary" id="cancelReportBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- STEP 5: Report display -->
+    <div id="reportStep" class="hidden" style="margin-top: 28px;"></div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='detector.js') }}"></script>
+{% endblock %}

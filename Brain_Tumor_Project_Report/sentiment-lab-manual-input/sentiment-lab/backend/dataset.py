@@ -1,0 +1,47 @@
+# Training examples for the redesigned sentiment activity.
+# The examples are intentionally varied so that the classifier learns
+# sentiment from several words and short expressions.
+TRAIN_SET = [
+    ("The movie was excellent and I really enjoyed it.", "positive"),
+    ("A wonderful story with brilliant acting.", "positive"),
+    ("The film was amazing, funny and entertaining.", "positive"),
+    ("Beautiful visuals and a fantastic soundtrack.", "positive"),
+    ("I loved the characters and the emotional ending.", "positive"),
+    ("An enjoyable and exciting adventure.", "positive"),
+    ("The performance was impressive and memorable.", "positive"),
+    ("A clever script with a satisfying ending.", "positive"),
+    ("The story was engaging from beginning to end.", "positive"),
+    ("Great direction and strong performances.", "positive"),
+    ("The app is easy to use and very helpful.", "positive"),
+    ("The interface is simple, clear and convenient.", "positive"),
+    ("It is fast, reliable and effective.", "positive"),
+    ("I am happy with the smooth and friendly experience.", "positive"),
+    ("The movie was boring and painfully slow.", "negative"),
+    ("A terrible film with weak acting.", "negative"),
+    ("I hated the confusing story and poor ending.", "negative"),
+    ("The movie was awful and disappointing.", "negative"),
+    ("Bad writing made the film difficult to enjoy.", "negative"),
+    ("The characters were annoying and lifeless.", "negative"),
+    ("A dull story with terrible pacing.", "negative"),
+    ("The dialogue was weak and boring.", "negative"),
+    ("A pointless and frustrating experience.", "negative"),
+    ("The ending was horrible and predictable.", "negative"),
+    ("The app is difficult to use and unhelpful.", "negative"),
+    ("The interface is confusing and complicated.", "negative"),
+    ("The service is slow, unreliable and frustrating.", "negative"),
+]
+
+TEST_SET = [
+    ("A joyful story with excellent acting and lovely music.", "positive"),
+    ("Funny, emotional and beautifully directed from beginning to end.", "positive"),
+    ("The adventure was exciting and the visuals looked fantastic.", "positive"),
+    ("A clever script made this a very enjoyable watch.", "positive"),
+    ("Wonderful characters and a satisfying conclusion.", "positive"),
+    ("The performances were strong and the story felt fresh.", "positive"),
+    ("The movie was slow, boring and badly written.", "negative"),
+    ("Weak acting and a confusing plot ruined the experience.", "negative"),
+    ("A disappointing story with an awful ending.", "negative"),
+    ("The dialogue was terrible and the pacing was painfully slow.", "negative"),
+    ("I disliked the flat characters and predictable scenes.", "negative"),
+    ("A dull film that felt like a complete waste of time.", "negative"),
+]

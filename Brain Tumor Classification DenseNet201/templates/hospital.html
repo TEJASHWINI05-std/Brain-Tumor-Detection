@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Hospitals — NeuroScan AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Hospitals &amp; Treatment Resources</h1>
+    <p>A curated list of hospitals with neurosurgery and oncology departments. This is a general resource list, not a personal recommendation or referral.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+
+    <div class="filter-row">
+      <label class="form-label" for="districtSelect">Filter by district (Karnataka)</label>
+      <select id="districtSelect" class="form-select" style="max-width: 240px;">
+        <option value="">All districts</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Mysore">Mysore</option>
+        <option value="Mangalore">Mangalore</option>
+        <option value="Hubli">Hubli</option>
+        <option value="Belgaum">Belgaum</option>
+      </select>
+    </div>
+
+    <div id="hospitalListings">
+
+      <div class="district-hospitals" data-district="Bangalore">
+        <h3 style="margin-bottom: 16px;">Bangalore</h3>
+        <div class="hospital-grid" style="margin-bottom: 40px;">
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/Narayana.jpeg') }}" alt="Narayana Health"></div>
+            <div class="hospital-card__body">
+              <h4>Narayana Health</h4>
+              <p class="hospital-card__spec">Neurosurgery &middot; Oncology</p>
+              <a href="https://www.narayanahealth.org/hospitals/bangalore/narayana-health-city" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/manipal.jpeg') }}" alt="Manipal Hospitals"></div>
+            <div class="hospital-card__body">
+              <h4>Manipal Hospitals</h4>
+              <p class="hospital-card__spec">Brain Tumor Surgery &middot; Radiation Therapy</p>
+              <a href="https://www.manipalhospitals.com/bangalore/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/Fortis.jpeg') }}" alt="Fortis Hospital"></div>
+            <div class="hospital-card__body">
+              <h4>Fortis Hospital</h4>
+              <p class="hospital-card__spec">Neurosciences &middot; Brain Tumor Care</p>
+              <a href="https://www.fortishealthcare.com/india/hospitals/fortis-hospital-bangalore" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="district-hospitals" data-district="Mysore">
+        <h3 style="margin-bottom: 16px;">Mysore</h3>
+        <div class="hospital-grid" style="margin-bottom: 40px;">
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/Apollo.jpeg') }}" alt="Apollo Hospital Mysore"></div>
+            <div class="hospital-card__body">
+              <h4>Apollo Hospital</h4>
+              <p class="hospital-card__spec">Neurology &middot; Oncology</p>
+              <a href="https://www.apollohospitals.com/mysore" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="district-hospitals" data-district="Mangalore">
+        <h3 style="margin-bottom: 16px;">Mangalore</h3>
+        <div class="hospital-grid" style="margin-bottom: 40px;">
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/KMC.jpeg') }}" alt="KMC Hospital Mangalore"></div>
+            <div class="hospital-card__body">
+              <h4>KMC Hospital</h4>
+              <p class="hospital-card__spec">Neurosurgery</p>
+              <a href="https://www.kmc.org.in/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="district-hospitals" data-district="Hubli">
+        <h3 style="margin-bottom: 16px;">Hubli</h3>
+        <div class="hospital-grid" style="margin-bottom: 40px;">
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename="images/St. John's.jpeg") }}" alt="St. John's Hospital Hubli"></div>
+            <div class="hospital-card__body">
+              <h4>St. John's Hospital</h4>
+              <p class="hospital-card__spec">Neurology</p>
+              <a href="https://www.stjohnshospital.in/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="district-hospitals" data-district="Belgaum">
+        <h3 style="margin-bottom: 16px;">Belgaum</h3>
+        <div class="hospital-grid" style="margin-bottom: 40px;">
+          <div class="hospital-card">
+            <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/KLES.jpeg') }}" alt="KLES Hospital Belgaum"></div>
+            <div class="hospital-card__body">
+              <h4>KLES Hospital</h4>
+              <p class="hospital-card__spec">Neuroscience</p>
+              <a href="https://www.klesdeemeduniversity.edu.in/hospital" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-head" style="margin-top: 24px;">
+      <span class="eyebrow">International</span>
+      <h2>Leading hospitals worldwide</h2>
+    </div>
+    <div class="hospital-grid">
+      <div class="hospital-card">
+        <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/Mayo.jpeg') }}" alt="Mayo Clinic"></div>
+        <div class="hospital-card__body">
+          <h4>Mayo Clinic, USA</h4>
+          <a href="https://www.mayoclinic.org/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit Website</a>
+        </div>
+      </div>
+      <div class="hospital-card">
+        <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/Cleveland.jpeg') }}" alt="Cleveland Clinic"></div>
+        <div class="hospital-card__body">
+          <h4>Cleveland Clinic, USA</h4>
+          <a href="https://my.clevelandclinic.org/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit Website</a>
+        </div>
+      </div>
+      <div class="hospital-card">
+        <div class="hospital-card__image"><img src="{{ url_for('static', filename='images/Johns.jpeg') }}" alt="Johns Hopkins Hospital"></div>
+        <div class="hospital-card__body">
+          <h4>Johns Hopkins Hospital, USA</h4>
+          <a href="https://www.hopkinsmedicine.org/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Visit Website</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='hospital.js') }}"></script>
+{% endblock %}

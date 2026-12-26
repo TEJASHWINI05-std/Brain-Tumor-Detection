@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}NeuroScan AI — Brain Tumor MRI Classification{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero__inner">
+    <div>
+      <span class="eyebrow">DenseNet201 &middot; Deep Learning</span>
+      <h1>AI-Assisted Brain Tumor MRI Classification</h1>
+      <p class="hero__lede">
+        NeuroScan AI analyzes brain MRI scans using a DenseNet201 deep-learning model,
+        classifying each image into one of four categories. It is designed to support
+        research and preliminary review workflows &mdash; not to replace professional
+        medical diagnosis.
+      </p>
+      <div class="hero__actions">
+        <a href="/detector" class="btn btn-primary">Analyze an MRI</a>
+        <a href="/analysis" class="btn btn-secondary">Explore the Model</a>
+      </div>
+    </div>
+
+    <div class="hero__panel" aria-label="Model summary">
+      <div class="hero__panel-row"><span>Architecture</span><span>DenseNet201</span></div>
+      <div class="hero__panel-row"><span>Input size</span><span>300 &times; 300 &times; 3</span></div>
+      <div class="hero__panel-row"><span>Classes</span><span>4</span></div>
+      <div class="hero__panel-row"><span>Parameters</span><span>20,436,292</span></div>
+      <div class="hero__panel-row"><span>Test accuracy</span><span>100%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">How it works</span>
+      <h2>From MRI upload to classification result in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01 — Upload</div>
+        <h3>Upload an MRI scan</h3>
+        <p>Provide a brain MRI image in JPG, JPEG, PNG, BMP, or WEBP format through the MRI Detector.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">02 — Analyze</div>
+        <h3>The model processes the scan</h3>
+        <p>The DenseNet201 model runs inference on the image and produces a classification with confidence scores.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">03 — Review</div>
+        <h3>Review and generate a report</h3>
+        <p>View the classification result and probability breakdown, then generate a patient report if needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Classification classes</span>
+      <h2>Four supported classes</h2>
+    </div>
+    <div class="classes-grid">
+      <div class="class-card class-card--glioma">
+        <div class="class-card__dot"></div>
+        <h3>Glioma Tumor</h3>
+        <p>A tumor arising from glial cells within the brain or spinal cord.</p>
+      </div>
+      <div class="class-card class-card--meningioma">
+        <div class="class-card__dot"></div>
+        <h3>Meningioma Tumor</h3>
+        <p>A tumor forming in the meninges, the membranes surrounding the brain and spinal cord.</p>
+      </div>
+      <div class="class-card class-card--healthy">
+        <div class="class-card__dot"></div>
+        <h3>Healthy Brain</h3>
+        <p>No tumor pattern detected by the model in the scanned MRI image.</p>
+      </div>
+      <div class="class-card class-card--pituitary">
+        <div class="class-card__dot"></div>
+        <h3>Pituitary Tumor</h3>
+        <p>A tumor located in the pituitary gland at the base of the brain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Model overview</span>
+      <h2>Built on DenseNet201</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card__value">DenseNet201</div>
+        <div class="stat-card__label">Architecture</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">300&times;300&times;3</div>
+        <div class="stat-card__label">Input Shape</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">4</div>
+        <div class="stat-card__label">Classes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">20,436,292</div>
+        <div class="stat-card__label">Parameters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">100%</div>
+        <div class="stat-card__label">Test Accuracy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Ready to analyze an MRI scan?</h2>
+        <p>Upload an image and get an AI model classification in seconds.</p>
+      </div>
+      <a href="/detector" class="btn btn-cta">Analyze an MRI</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Model Analysis — NeuroScan AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Model Analysis</h1>
+    <p>A research-oriented overview of the DenseNet201 model behind NeuroScan AI's classifications.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Model</span>
+      <h2>DenseNet201 — 4-Class Brain Tumor MRI Classification</h2>
+      <p>
+        NeuroScan AI is a classification model, not a diagnostic device. Performance varies by class,
+        and this page reports the model's own measured metrics without clinical validation.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card__value">DenseNet201</div>
+        <div class="stat-card__label">Architecture</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">4-Class</div>
+        <div class="stat-card__label">Task</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">300&times;300&times;3</div>
+        <div class="stat-card__label">Input Shape</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">20,436,292</div>
+        <div class="stat-card__label">Parameters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value">100%</div>
+        <div class="stat-card__label">Test Accuracy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Classes</span>
+      <h2>Classification classes</h2>
+    </div>
+    <div class="classes-grid">
+      <div class="class-card class-card--glioma">
+        <div class="class-card__dot"></div>
+        <h3>Glioma Tumor</h3>
+      </div>
+      <div class="class-card class-card--meningioma">
+        <div class="class-card__dot"></div>
+        <h3>Meningioma Tumor</h3>
+      </div>
+      <div class="class-card class-card--healthy">
+        <div class="class-card__dot"></div>
+        <h3>Healthy Brain</h3>
+      </div>
+      <div class="class-card class-card--pituitary">
+        <div class="class-card__dot"></div>
+        <h3>Pituitary Tumor</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Training results</span>
+      <h2>Accuracy, loss, and confusion matrix</h2>
+      <p>These plots were produced during model training and evaluation and are shown here without alteration.</p>
+    </div>
+
+    <div class="plots-grid">
+      <div class="plot-card">
+        <img src="{{ url_for('static', filename='images/plots/combined_accuracy.png') }}" alt="Training and validation accuracy across epochs">
+        <p class="plot-card__caption">Training vs. validation accuracy</p>
+      </div>
+      <div class="plot-card">
+        <img src="{{ url_for('static', filename='images/plots/combined_loss.png') }}" alt="Training and validation loss across epochs">
+        <p class="plot-card__caption">Training vs. validation loss</p>
+      </div>
+      <div class="plot-card">
+        <img src="{{ url_for('static', filename='images/plots/confusion_matrix.png') }}" alt="Confusion matrix on the test set">
+        <p class="plot-card__caption">Confusion matrix (test set)</p>
+      </div>
+      <div class="plot-card">
+        <img src="{{ url_for('static', filename='images/plots/normalized_confusion_matrix.png') }}" alt="Normalized confusion matrix on the test set">
+        <p class="plot-card__caption">Normalized confusion matrix</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section section-muted">
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Note:</strong> This model provides an AI classification result based on patterns learned from training data.
+      It has not undergone clinical validation and should not be used as a substitute for professional medical diagnosis.
+    </div>
+  </div>
+</div>
+
+{% endblock %}

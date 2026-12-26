@@ -1,0 +1,19 @@
+# Python virtual environments
+.venv/
+.venv311/
+**/.venv/
+**/.venv311/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database and private data
+**/brain_tumor.db
+**/uploads/
+
+# Environment files
+.env
+
+# Logs
+*.log

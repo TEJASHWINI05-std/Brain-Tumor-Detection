@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}About &amp; Contact — NeuroScan AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>About This Project</h1>
+    <p>What NeuroScan AI is, how it works, and what it is not.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container" style="max-width: 760px;">
+    <div class="stack-gap">
+
+      <div class="card">
+        <h3>Project Purpose</h3>
+        <p>
+          NeuroScan AI is an academic research project that explores the use of deep learning
+          for classifying brain MRI scans. It was built to demonstrate an end-to-end machine
+          learning workflow: image upload, model inference, and structured reporting.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Technology Used</h3>
+        <p>
+          The classification model is built on <strong>DenseNet201</strong>, a convolutional
+          neural network architecture, trained to classify 300&times;300 RGB brain MRI images
+          into four categories: Glioma Tumor, Meningioma Tumor, Healthy Brain, and Pituitary Tumor.
+          The application is served with Flask, with scan and report data stored in a SQLite database.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Project Limitations</h3>
+        <p>
+          The model's reported test accuracy is approximately 99.99%, measured on a held-out
+          test set from its training pipeline. It has not been clinically validated, has not
+          been reviewed by a regulatory body, and its performance on scans from different
+          scanners, populations, or imaging protocols is unknown. Class-level performance may
+          also vary &mdash; refer to the <a href="/analysis" class="btn-link">Model Analysis</a> page
+          for the confusion matrix and per-class results.
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> NeuroScan AI provides an AI model classification result, not a
+        medical diagnosis. It is not a substitute for evaluation by a qualified medical professional.
+        If you or someone you know has symptoms of concern, please seek professional medical care.
+      </div>
+
+      <div class="card">
+        <h3>Project Team</h3>
+        <p>Mysuru Royal Institute of Technology</p>
+        <p style="margin-bottom: 0;">
+          Tejashwini C M &middot; Afreen Fathima &middot; Priya G P &middot; Priya S C
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Reports — NeuroScan AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Reports History</h1>
+    <p>Browse previously generated patient reports from the MRI Detector.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+
+    <div class="toolbar">
+      <input type="search" class="form-input search-input" id="searchInput" placeholder="Search by patient, MRI ID, or prediction" aria-label="Search reports">
+      <span class="text-muted" id="countLabel"></span>
+    </div>
+
+    <div id="loadingState" class="loading-row">
+      <span class="spinner spinner-dark"></span>
+      <span>Loading reports&hellip;</span>
+    </div>
+
+    <div id="errorState" class="alert alert-error hidden" role="alert"></div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <h3>No reports yet</h3>
+      <p>Generate your first patient report from the MRI Detector.</p>
+      <a href="/detector" class="btn btn-primary" style="margin-top: 12px;">Go to MRI Detector</a>
+    </div>
+
+    <div id="tableWrapper" class="table-wrapper hidden">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Report ID</th>
+            <th>Patient</th>
+            <th>MRI ID</th>
+            <th>Prediction</th>
+            <th>Confidence</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="reportsTableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='reports-history.js') }}"></script>
+{% endblock %}

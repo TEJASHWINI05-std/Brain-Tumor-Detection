@@ -1,0 +1,25 @@
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__brand">
+      <span class="navbar__brand-mark">DN</span>
+      NeuroScan&nbsp;AI
+    </a>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+
+    <nav id="navLinks" class="navbar__links">
+      <a href="/" class="{{ 'active' if request.path == '/' else '' }}">Home</a>
+      <a href="/detector" class="{{ 'active' if request.path == '/detector' else '' }}">MRI Detector</a>
+      <a href="/reports/history" class="{{ 'active' if request.path.startswith('/reports/history') else '' }}">Reports</a>
+      <a href="/analysis" class="{{ 'active' if request.path == '/analysis' else '' }}">Model Analysis</a>
+      <a href="/hospital" class="{{ 'active' if request.path == '/hospital' else '' }}">Hospitals</a>
+      <a href="/contact" class="{{ 'active' if request.path == '/contact' else '' }}">About &amp; Contact</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <a href="/detector" class="btn btn-primary btn-sm">Analyze MRI</a>
+    </div>
+  </div>
+</header>

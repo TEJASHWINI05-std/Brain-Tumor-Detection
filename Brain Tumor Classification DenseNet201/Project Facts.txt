@@ -1,0 +1,224 @@
+PROJECT FACTS — BRAIN TUMOR MRI CLASSIFICATION PROJECT
+
+Dataset:
+Brain Tumor MRI Dataset by Masoud Nickparvar
+Kaggle:
+https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset
+
+Total images used:
+7,200
+
+Training dataset:
+5,600 images
+1,400 images per class
+
+Testing dataset:
+1,600 images
+400 images per class
+
+Classes:
+1. Glioma
+2. Meningioma
+3. No Tumor
+4. Pituitary
+
+Validation split:
+80/20 stratified split of the 5,600 training images
+
+Training samples:
+4,480
+
+Validation samples:
+1,120
+
+Test set:
+1,600 images
+The test set was kept untouched until final evaluation.
+
+Model:
+DenseNet201 pretrained on ImageNet
+
+Input:
+300 x 300 x 3
+
+Data augmentation:
+Random horizontal flip
+Random rotation: 0.04
+Random zoom: -0.08 to 0.08
+Random contrast: 0.10
+
+Preprocessing:
+DenseNet201 ImageNet preprocess_input
+
+Classifier head:
+Global Average Pooling
+Global Max Pooling
+Concatenation
+Batch Normalization
+Dense 512, Swish
+Dropout 0.35
+Dense 256, Swish
+Dropout 0.25
+Dense 4, Softmax
+
+Total parameters:
+20,436,292
+
+Training:
+Phase 1:
+DenseNet201 feature extractor with classifier training.
+Best validation accuracy:
+96.1607%
+Best epoch:
+14
+Early stopping restored epoch 14.
+
+Phase 2:
+Fine-tuning of the model.
+Trainable parameters:
+4,257,028
+Non-BN trainable layers:
+43
+BN layers frozen:
+17
+
+Best Phase 2 validation accuracy:
+96.6964%
+Best Phase 2 epoch:
+4
+Early stopping restored epoch 4.
+
+Final untouched test performance:
+Accuracy:
+93.3125%
+Correct:
+1493 / 1600
+
+Per-class results:
+
+Glioma:
+Precision 0.9905
+Recall 0.7800
+F1-score 0.8727
+
+Meningioma:
+Precision 0.8623
+Recall 0.9550
+F1-score 0.9063
+
+No Tumor:
+Precision 0.9368
+Recall 1.0000
+F1-score 0.9674
+
+Pituitary:
+Precision 0.9614
+Recall 0.9975
+F1-score 0.9791
+
+Macro average:
+Precision 0.9377
+Recall 0.9331
+F1-score 0.9314
+
+Confusion matrix:
+
+              Predicted
+              Glioma  Meningioma  No Tumor  Pituitary
+
+Actual Glioma      312       60        25        3
+Actual Meningioma    3      382         2       13
+Actual No Tumor      0        0       400        0
+Actual Pituitary     0        1         0      399
+
+Class accuracy:
+Glioma: 78.00%
+Meningioma: 95.50%
+No Tumor: 100.00%
+Pituitary: 99.75%
+
+Restricted non-glioma subset:
+98.4167%
+1181 / 1200
+
+Important:
+The 98.4167% value is NOT the overall test accuracy.
+The official overall test accuracy is 93.3125%.
+
+Final deployed model:
+BrainTumor_DenseNet201_PHASE2_best.keras
+
+The Flask application uses this Phase 2 best model.
+
+A reconstructed portable model was also created using explicit
+Rescaling(1/255) and Normalization instead of the original DenseNet
+preprocessing Lambda.
+
+Portable model test accuracy:
+100%
+
+Difference:
+7 fewer correct predictions than the original Phase 2 best model.
+
+Therefore:
+The portable reconstructed model was NOT used for deployment.
+The original Phase 2 best .keras model is the deployed model.
+
+Web application:
+Flask
+Python
+HTML
+CSS
+JavaScript
+SQLite
+
+Main backend files:
+app.py
+database.py
+
+Database:
+brain_tumor.db
+
+Database tables:
+patients
+scans
+reports
+
+MRI uploads:
+uploads/mri_scans/
+
+The web application provides:
+Home
+MRI Detector
+Reports
+Reports History
+Report View
+Model Analysis
+Hospitals
+About & Contact
+
+The application performs inference only.
+Training is not performed by the website.
+
+Important wording:
+Use "AI Model Classification" and "Model Confidence".
+Do not describe the system as providing a definitive medical diagnosis.
+
+Environment used for final website:
+Python 3.11.x
+TensorFlow 2.20.0
+Keras 3.13.2
+Flask
+Pillow
+NumPy
+Werkzeug
+
+The website is started with:
+
+.\\.venv311\\Scripts\\Activate.ps1
+
+python app.py
+
+Local URL:
+
+http://127.0.0.1:5000/
