@@ -1,1 +1,2 @@
+*.keras filter=lfs diff=lfs merge=lfs -text
 Brain[[:space:]]Tumor[[:space:]]Classification[[:space:]]DenseNet201/BrainTumor_DenseNet201_PHASE2_best.keras filter=lfs diff=lfs merge=lfs -text
